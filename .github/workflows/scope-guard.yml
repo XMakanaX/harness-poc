@@ -1,0 +1,34 @@
+name: scope-guard
+
+# pull_request_target runs the workflow, script and guard from the trusted base,
+# so the pull request cannot change its own rules.
+# Never check out or execute the pull request code in this job.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scope-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check changed files against the guard
+        env:
+          BRANCH: ${{ github.head_ref }}
+          PR_NUMBER: ${{ github.event.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$BRANCH" =~ ^feature/(H2-[0-9]{3})$ ]] || { echo "No guard for this branch name"; exit 1; }
+          guard="guards/${BASH_REMATCH[1]}.json"
+          git fetch origin "pull/$PR_NUMBER/head"
+          node scripts/check-scope.mjs "$guard" "$BASE_SHA" "$HEAD_SHA"

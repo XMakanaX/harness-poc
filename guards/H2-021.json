@@ -1,0 +1,7 @@
+{
+  "taskId": "H2-021",
+  "branch": "feature/H2-021",
+  "allowedPaths": ["libs/local-runtime/workspace/**", "tests/workspace/**"],
+  "forbiddenPaths": [".github/**", "guards/**", "scripts/**", "**/.env*"],
+  "allowDependencyChanges": false
+}
