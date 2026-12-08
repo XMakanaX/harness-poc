@@ -23,3 +23,4 @@ Localmente solo detecta, y la IA podría editar el guard o el script. El control
 - El guard se elige por el nombre de la rama: una IA podría usar la rama de otra tarea.
 - Archivos ignorados por `.gitignore` no se detectan localmente.
 - Otro workflow podría crear un check llamado `scope-guard`; exigir revisión humana de `.github/`.
+cambio de prueba
